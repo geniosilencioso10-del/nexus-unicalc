@@ -1,1 +1,20 @@
 
+{
+  "name": "Nexus UniCalc",
+  "short_name": "UniCalc",
+  "description": "Resolvedor de exercícios científicos e conversor de moedas",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f4f7fb",
+  "theme_color": "#101827",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
+
