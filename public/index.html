@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="pt">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101827"><meta name="description" content="Nexus UniCalc — resolve exercícios científicos e converte moedas.">
+<link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/icon.svg">
+<link rel="stylesheet" href="/styles.css"><title>Nexus UniCalc</title>
+</head>
+<body>
+<div class="app">
+<header class="topbar">
+  <button class="brand" data-tab="solver" aria-label="Página inicial"><span class="brand-icon">∑</span><span><b>Nexus UniCalc</b><small>O teu universo de cálculos</small></span></button>
+  <span id="connection" class="connection"><i></i> Online</span>
+</header>
+<div class="layout">
+<aside class="sidebar">
+  <button class="nav active" data-tab="solver"><span>✦</span> Resolver exercício</button>
+  <button class="nav" data-tab="calculator"><span>▦</span> Calculadora científica</button>
+  <button class="nav" data-tab="currency"><span>⇄</span> Conversor de moedas</button>
+  <div class="side-label">RECENTES</div><div id="history" class="history"><p class="muted tiny">Ainda não há resoluções.</p></div>
+  <div class="sidebar-bottom"><span class="status-dot"></span> Nexus UniCalc v1.0</div>
+</aside>
+<main>
+<section id="solver" class="page active">
+  <div class="hero"><div class="eyebrow">INTELIGÊNCIA PARA APRENDER</div><h1>O que vamos <span>resolver</span> hoje?</h1><p>Matemática, Física, Química, Biologia e muito mais. Escreve, fotografa ou envia o teu exercício.</p></div>
+  <div class="solver-card">
+    <div class="field-head"><label for="subject">Área do exercício</label><label class="toggle"><input type="checkbox" id="explain" checked><span class="toggle-ui"></span><span>Explicar passo a passo</span></label></div>
+    <select id="subject" class="subject-select">
+      <option>Geral</option><option>Matemática</option><option>Física</option><option>Química</option><option>Biologia</option><option>Informática</option><option>Outra ciência</option>
+    </select>
+    <label class="sr-only" for="prompt">Escreve o exercício</label>
+    <textarea id="prompt" rows="5" placeholder="Escreve ou cola aqui o teu exercício...&#10;Ex.: Resolve a equação 2x + 5 = 15"></textarea>
+    <div id="preview-wrap" class="preview-wrap hidden"><img id="preview" alt="Pré-visualização do exercício"><button id="remove-image" class="remove-image" aria-label="Remover imagem">×</button></div>
+    <div class="composer-tools">
+      <div class="tool-group">
+        <button class="tool-btn" id="camera-btn" type="button">◎ <span>Câmara</span></button>
+        <button class="tool-btn" id="gallery-btn" type="button">▧ <span>Galeria</span></button>
+        <input id="camera-input" type="file" accept="image/*" capture="environment" hidden>
+        <input id="gallery-input" type="file" accept="image/png,image/jpeg,image/webp" hidden>
+      </div>
+      <button id="solve-btn" class="primary-btn" type="button">Resolver exercício <span>→</span></button>
+    </div>
+    <div id="solve-status" class="status-message" role="status"></div>
+  </div>
+  <div id="answer-card" class="answer-card hidden"><div class="answer-top"><div><span class="answer-kicker">RESULTADO</span><h2>Resolução</h2></div><button id="copy-answer" class="tool-btn">Copiar</button></div><div id="answer" class="answer-content"></div></div>
+  <div class="feature-grid">
+    <div class="feature"><span class="feature-icon blue">∑</span><b>Matemática</b><small>Álgebra, funções, geometria e mais</small></div>
+    <div class="feature"><span class="feature-icon purple">⚛</span><b>Física e Química</b><small>Fórmulas, unidades e reações</small></div>
+    <div class="feature"><span class="feature-icon green">⌁</span><b>Ciências</b><small>Biologia e interpretação de texto</small></div>
+  </div>
+</section>
+<section id="calculator" class="page">
+  <div class="page-heading"><div class="eyebrow">FERRAMENTAS</div><h1>Calculadora <span>científica</span></h1><p>Operações básicas e funções científicas, também disponível offline.</p></div>
+  <div class="calc-card">
+    <div class="calc-display"><small id="calc-expression">Pronto para calcular</small><output id="calc-output">0</output></div>
+    <div class="calc-grid" id="calc-grid">
+      <button class="calc-key utility" data-action="clear">AC</button><button class="calc-key utility" data-action="delete">DEL</button><button class="calc-key utility" data-value="(">(</button><button class="calc-key utility" data-value=")">)</button><button class="calc-key operator" data-value="/">÷</button>
+      <button class="calc-key function" data-value="sin(">sin</button><button class="calc-key function" data-value="cos(">cos</button><button class="calc-key function" data-value="tan(">tan</button><button class="calc-key function" data-value="sqrt(">√</button><button class="calc-key operator" data-value="*">×</button>
+      <button class="calc-key" data-value="7">7</button><button class="calc-key" data-value="8">8</button><button class="calc-key" data-value="9">9</button><button class="calc-key function" data-value="^">xʸ</button><button class="calc-key operator" data-value="-">−</button>
+      <button class="calc-key" data-value="4">4</button><button class="calc-key" data-value="5">5</button><button class="calc-key" data-value="6">6</button><button class="calc-key function" data-value="log(">log</button><button class="calc-key operator" data-value="+">+</button>
+      <button class="calc-key" data-value="1">1</button><button class="calc-key" data-value="2">2</button><button class="calc-key" data-value="3">3</button><button class="calc-key function" data-value="pi">π</button><button class="calc-key equals" data-action="equals">=</button>
+      <button class="calc-key zero" data-value="0">0</button><button class="calc-key" data-value=".">.</button><button class="calc-key function" data-value="^2">x²</button><button class="calc-key function" data-value="abs(">abs</button>
+    </div>
+    <p class="tiny muted">sin, cos e tan usam radianos. A calculadora não substitui a verificação de resultados científicos.</p>
+  </div>
+</section>
+<section id="currency" class="page">
+  <div class="page-heading"><div class="eyebrow">CONVERSÃO</div><h1>Conversor de <span>moedas</span></h1><p>Consulta taxas de câmbio e converte entre moedas suportadas.</p></div>
+  <div class="currency-card">
+    <label for="amount">Valor a converter</label><input id="amount" class="amount-input" type="number" min="0" step="any" value="1">
+    <div class="currency-row"><div><label for="from-currency">De</label><select id="from-currency"></select></div><button id="swap-currency" class="swap-btn" aria-label="Trocar moedas">⇅</button><div><label for="to-currency">Para</label><select id="to-currency"></select></div></div>
+    <button id="convert-btn" class="primary-btn full">Converter moedas →</button>
+    <div id="conversion-result" class="conversion-result"><small>RESULTADO</small><strong>—</strong><span>É necessária ligação à internet para atualizar taxas.</span></div>
+    <p id="rate-date" class="tiny muted"></p>
+  </div>
+</section>
+</main>
+</div>
+<footer>© <span id="year"></span> Nexus UniCalc <span>•</span> Feito para aprender</footer>
+</div>
+<script src="/app.js" defer></script>
+</body></html>
