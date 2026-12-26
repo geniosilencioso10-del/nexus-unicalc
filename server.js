@@ -7,7 +7,7 @@ const path = require("path");
 const PORT = process.env.PORT || 3000;
 const ROOT = path.join(__dirname, "public");
 const GEMINI_API_KEY = process.env.GEMINI_API_KEY;
-const GEMINI_MODEL = process.env.GEMINI_MODEL || "gemini-2.5-flash";
+const GEMINI_MODEL = process.env.GEMINI_MODEL || "gemini-3.5-flash";
 const MIME = {
   ".html":"text/html; charset=utf-8", ".css":"text/css; charset=utf-8",
   ".js":"application/javascript; charset=utf-8", ".json":"application/json; charset=utf-8",
